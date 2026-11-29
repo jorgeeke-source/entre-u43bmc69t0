@@ -104,7 +104,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || document.documentElement.classList.contains("lb-open")) return;
       timer = setTimeout(function () { go(idx + 1); schedule(); }, STEP);
     }
     function pause(p) {
@@ -122,6 +122,8 @@
       }, { threshold: 0.2 }).observe(film);
     }
     document.addEventListener("visibilitychange", function () { pause(document.hidden || !visible); });
+    window.addEventListener("lb:open", function () { pause(true); });
+    window.addEventListener("lb:close", function () { pause(document.hidden || !visible); });
     schedule();
   });
 
@@ -235,17 +237,18 @@
     })();
 
     // Video de la cuadrícula: solo se reproduce mientras se ve (nunca con movimiento reducido)
-    var tileVideo = $(".g-video", grid);
+    var tileVideo = $(".g-video", grid), tileVisible = false;
+    function playTile() {
+      if (!tileVideo || reduced || !tileVisible || document.documentElement.classList.contains("lb-open")) return;
+      if (tileVideo.preload === "none") { tileVideo.preload = "auto"; tileVideo.load(); }
+      var p = tileVideo.play();
+      if (p && p.catch) p.catch(function () {});
+    }
     if (tileVideo && !reduced && "IntersectionObserver" in window) {
       new IntersectionObserver(function (en) {
         en.forEach(function (e) {
-          if (e.isIntersecting) {
-            if (tileVideo.preload === "none") { tileVideo.preload = "auto"; tileVideo.load(); }
-            var p = tileVideo.play();
-            if (p && p.catch) p.catch(function () {});
-          } else {
-            tileVideo.pause();
-          }
+          tileVisible = e.isIntersecting;
+          if (tileVisible) playTile(); else tileVideo.pause();
         });
       }, { threshold: 0.25 }).observe(tileVideo);
     }
@@ -287,6 +290,9 @@
       lastFocus = document.activeElement;
       if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
       document.documentElement.style.overflow = "hidden";
+      document.documentElement.classList.add("lb-open");
+      if (tileVideo) tileVideo.pause();
+      window.dispatchEvent(new Event("lb:open"));
       show(idx);
     }
     function close() {
@@ -296,7 +302,10 @@
     }
     function onClosed() {
       document.documentElement.style.overflow = "";
+      document.documentElement.classList.remove("lb-open");
       lbVideo.pause();
+      window.dispatchEvent(new Event("lb:close"));
+      playTile();
       if (lastFocus) lastFocus.focus();
     }
     lb.addEventListener("close", onClosed);
