@@ -133,6 +133,14 @@ def llms():
 
 {C['nombre']} administra propiedades horizontales (PH) en Ciudad de Panamá y presta servicios de Facility & Property Management: áreas administrativa, operativa, legal y contable, con informes para la Junta Directiva.
 
+## Enlaces
+- [Sitio web]({C['sitio']})
+- [Servicios]({C['sitio']}#servicios)
+- [Proyectos]({C['sitio']}#proyectos)
+- [Cotizar]({C['sitio']}#cotizar)
+- [Contacto]({C['sitio']}#contacto)
+- [Ficha en Google Maps]({C['google_maps']['ficha']})
+
 ## Contacto
 - Dirección: {C['direccion']['texto']}
 - Teléfono de oficina: {C['telefono_oficina']['texto']}

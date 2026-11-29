@@ -291,6 +291,8 @@
       if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
       document.documentElement.style.overflow = "hidden";
       document.documentElement.classList.add("lb-open");
+      var cerrar = $("#lbClose");
+      if (cerrar) cerrar.focus();
       if (tileVideo) tileVideo.pause();
       window.dispatchEvent(new Event("lb:open"));
       show(idx);
@@ -309,6 +311,7 @@
       if (lastFocus) lastFocus.focus();
     }
     lb.addEventListener("close", onClosed);
+    lb.addEventListener("cancel", function () { setTimeout(function () { if (!lb.open) onClosed(); }, 0); });
 
     items.forEach(function (it) {
       $(".g-btn", it).addEventListener("click", function () { open(visible.indexOf(it)); });

@@ -4,6 +4,14 @@
 
 Entreinmuebles administra propiedades horizontales (PH) en Ciudad de Panamá y presta servicios de Facility & Property Management: áreas administrativa, operativa, legal y contable, con informes para la Junta Directiva.
 
+## Enlaces
+- [Sitio web](https://entreinmuebles.com/)
+- [Servicios](https://entreinmuebles.com/#servicios)
+- [Proyectos](https://entreinmuebles.com/#proyectos)
+- [Cotizar](https://entreinmuebles.com/#cotizar)
+- [Contacto](https://entreinmuebles.com/#contacto)
+- [Ficha en Google Maps](https://maps.app.goo.gl/2wyKnpNKUMN2yxKEA)
+
 ## Contacto
 - Dirección: Calle 50, Edificio Tower Financial Bank (TowerBank), piso 27, Panamá
 - Teléfono de oficina: +507 393-0771
