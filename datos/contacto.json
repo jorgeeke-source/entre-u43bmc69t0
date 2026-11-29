@@ -1,0 +1,43 @@
+{
+  "_nota": "Fuente única de los datos de contacto. Después de editar este archivo, ejecute: python3 herramientas/sincronizar-contacto.py",
+  "nombre": "Entreinmuebles",
+  "sitio": "https://entreinmuebles.com/",
+  "descripcion": "Administración de propiedades horizontales (PH) y servicios de Facility & Property Management en Ciudad de Panamá.",
+  "direccion": {
+    "texto": "Calle 50, Edificio Tower Financial Bank (TowerBank), piso 27, Panamá",
+    "calle": "Calle 50, Edificio Tower Financial Bank (TowerBank), piso 27",
+    "ciudad": "Ciudad de Panamá",
+    "pais": "PA"
+  },
+  "telefono_oficina": { "texto": "+507 393-0771", "tel": "+5073930771" },
+  "whatsapp_principal": { "texto": "+507 6429-9011", "numero": "50764299011" },
+  "whatsapp_secundario": { "texto": "+507 6215-4389", "numero": "50762154389" },
+  "correo": "info@entreinmuebles.com",
+  "google_maps": {
+    "ficha": "https://maps.app.goo.gl/2wyKnpNKUMN2yxKEA",
+    "lat": 8.980357,
+    "lng": -79.5238724,
+    "_origen_coordenadas": "Ficha de Google Maps de ENTRE INMUEBLES (enlace de la ficha del cliente)"
+  },
+  "redes": {
+    "facebook": "https://www.facebook.com/people/Entreinmueblespty/100066418302981/",
+    "x": "https://twitter.com/entreinmuebles",
+    "instagram": "https://www.instagram.com/entreinmuebles/",
+    "_origen": "Enlaces del pie de página de la web anterior entreinmuebles.com"
+  },
+  "area_servicio": "Ciudad de Panamá",
+  "servicios": [
+    "Administración de propiedad horizontal (PH)",
+    "Gestión administrativa",
+    "Gestión operativa y mantenimiento",
+    "Asesoría legal",
+    "Gestión contable",
+    "Presupuestos",
+    "Análisis operativo",
+    "Manuales de procesos",
+    "Manejo de proyectos",
+    "Manejo de personal",
+    "Informes y reportes para la Junta Directiva",
+    "Facility & Property Management"
+  ]
+}
