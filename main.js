@@ -25,7 +25,7 @@
       { id: "yacht", n: 7, name: "PH Yacht Club", zone: "Av. Balboa, Bella Vista", lat: 8.9724, lng: -79.5285 },
       { id: "marina", n: 8, name: "PH Marina Park", zone: "Av. Balboa, Bella Vista", lat: 8.9745, lng: -79.5262 },
       { id: "coco", n: 9, name: "PH Coco Place", zone: "Coco del Mar", lat: 8.9959, lng: -79.4966 },
-      { id: "versalle", n: 10, name: "PH Parque de Versalle", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206 }
+      { id: "versalle", n: 10, name: "PH Parque de Versalles", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206 }
     ],
     // Casos tomados del texto del informe de gestión operativa (enero 2026)
     cases: [
