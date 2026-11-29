@@ -20,7 +20,12 @@
       { id: "element", n: 5, name: "PH Element Tower", zone: "Av. Balboa · 112 apartamentos", lat: 8.9802, lng: -79.5284, img: "assets/img/ph-element.webp",
         txt: "Complejo residencial con piscina, terraza, sala de eventos, squash, sauna, jacuzzi y rooftop." },
       { id: "creta", n: 6, name: "PH Creta", zone: "Chanis", lat: 9.0236, lng: -79.4762, img: "assets/img/ph-creta.webp",
-        txt: "Edificio residencial con piscina, área de barbacoa y seguridad 24 horas; dos apartamentos por piso." }
+        txt: "Edificio residencial con piscina, área de barbacoa y seguridad 24 horas; dos apartamentos por piso." },
+      // Sin foto ni descripción en el material del cliente: solo nombre y zona
+      { id: "yacht", n: 7, name: "PH Yacht Club", zone: "Av. Balboa, Bella Vista", lat: 8.9724, lng: -79.5285 },
+      { id: "marina", n: 8, name: "PH Marina Park", zone: "Av. Balboa, Bella Vista", lat: 8.9745, lng: -79.5262 },
+      { id: "coco", n: 9, name: "PH Coco Place", zone: "Coco del Mar", lat: 8.9959, lng: -79.4966 },
+      { id: "versalle", n: 10, name: "PH Parque de Versalle", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206 }
     ],
     // Casos tomados del texto del informe de gestión operativa (enero 2026)
     cases: [
@@ -454,7 +459,7 @@
   /* Mapa de PH por zona: imagen estática + puntos interactivos */
   safe(function () {
     // Límites de la imagen en coordenadas de tesela (zoom 14)
-    var X0 = 4572.046222222222, Y0 = 7778.861883587336, X1 = 4576.142222222222, Y1 = 7782.179566233535, N = Math.pow(2, 14);
+    var X0 = 4571.818666666667, Y0 = 7778.539295813657, X1 = 4578.053688888889, Y1 = 7782.317788695588, N = Math.pow(2, 14);
     function pos(lat, lng) {
       var x = (lng + 180) / 360 * N;
       var y = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * N;
@@ -465,16 +470,51 @@
       var xy = pos(p.lat, p.lng), b = document.createElement("button");
       b.className = "pin"; b.type = "button"; b.setAttribute("data-n", p.n);
       b.setAttribute("aria-label", p.name + ", " + p.zone);
-      b.style.left = xy[0] + "%"; b.style.top = xy[1] + "%";
-      if (!reduced) b.innerHTML = '<span class="pin-pulse"></span>';
+      if (!reduced) { var pu = document.createElement("span"); pu.className = "pin-pulse"; b.appendChild(pu); }
       b.addEventListener("click", function () { select(p.id); });
-      pins.appendChild(b); byId[p.id] = { p: p, el: b };
+      pins.appendChild(b); byId[p.id] = { p: p, el: b, xy: xy };
     });
+    // Separa los puntos que quedan encimados (mismo sector) según el ancho real del mapa
+    function place() {
+      var w = pins.clientWidth, h = pins.clientHeight, min = 30, ids = Object.keys(byId);
+      if (!w || !h) return;
+      var pt = ids.map(function (k) { return [byId[k].xy[0] / 100 * w, byId[k].xy[1] / 100 * h]; });
+      for (var it = 0; it < 40; it++) {
+        var moved = false;
+        for (var i = 0; i < pt.length; i++) for (var j = i + 1; j < pt.length; j++) {
+          var dx = pt[j][0] - pt[i][0], dy = pt[j][1] - pt[i][1], d = Math.sqrt(dx * dx + dy * dy);
+          if (d < min) {
+            if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+            var push = (min - d) / 2;
+            pt[i][0] -= dx / d * push; pt[i][1] -= dy / d * push;
+            pt[j][0] += dx / d * push; pt[j][1] += dy / d * push;
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      ids.forEach(function (k, i) {
+        var x = Math.min(Math.max(pt[i][0], 18), w - 18), y = Math.min(Math.max(pt[i][1], 18), h - 18);
+        byId[k].el.style.left = (x / w * 100) + "%"; byId[k].el.style.top = (y / h * 100) + "%";
+      });
+    }
+    place();
+    if (window.ResizeObserver) new ResizeObserver(place).observe(pins);
+    else window.addEventListener("resize", place);
     function select(id, scroll) {
       var p = byId[id].p;
       Object.keys(byId).forEach(function (k) { byId[k].el.classList.toggle("is-active", k === id); });
       $$(".ph-card").forEach(function (c) { c.classList.toggle("is-active", c.getAttribute("data-id") === id); });
-      card.innerHTML = '<img src="' + p.img.replace(".webp", "-400.webp") + '" alt=""><div><strong>' + p.name + "</strong><span>" + p.zone + "</span><p>" + p.txt + "</p></div>";
+      card.textContent = "";
+      card.classList.toggle("no-img", !p.img);
+      if (p.img) {
+        var im = document.createElement("img"); im.src = p.img.replace(".webp", "-400.webp"); im.alt = "";
+        card.appendChild(im);
+      }
+      var box = document.createElement("div"), st = document.createElement("strong"), zn = document.createElement("span");
+      st.textContent = p.name; zn.textContent = p.zone; box.appendChild(st); box.appendChild(zn);
+      if (p.txt) { var tx = document.createElement("p"); tx.textContent = p.txt; box.appendChild(tx); }
+      card.appendChild(box);
       card.classList.remove("is-in"); void card.offsetWidth; card.classList.add("is-in");
       if (scroll && window.innerWidth < 860) $("#mapa").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     }
