@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /herramientas/
-Disallow: /config.example.php
-
-Sitemap: https://entreinmuebles.com/sitemap.xml
+Disallow: /
