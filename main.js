@@ -333,13 +333,22 @@
     });
   });
 
-  /* Cotizador simulado: no envía ni guarda nada */
+  /* Cotizador: envío al correo (enviar.php) y alternativa por WhatsApp */
   safe(function () {
-    var form = $("#qform"), list = $("#summaryList"), ok = $("#formOk");
+    var form = $("#qform"), list = $("#summaryList"), status = $("#formStatus");
+    var waBtn = $("#qWa"), submitBtn = $("button[type='submit']", form);
+    var t = $("#fT");
+    if (t) t.value = String(Date.now());
+
     function renderSummary() {
-      var sel = $$("input[name='s']:checked", form).map(function (i) { return i.value; });
-      list.innerHTML = "";
-      if (!sel.length) { list.innerHTML = '<li class="muted">Aún no eliges áreas.</li>'; return; }
+      var sel = $$("input[name='s[]']:checked", form).map(function (i) { return i.value; });
+      list.textContent = "";
+      if (!sel.length) {
+        var li0 = document.createElement("li");
+        li0.className = "muted"; li0.textContent = "Aún no eliges áreas.";
+        list.appendChild(li0);
+        return;
+      }
       sel.forEach(function (k) {
         var s = B.services[k], li = document.createElement("li");
         var st = document.createElement("strong"); st.textContent = s[0];
@@ -347,25 +356,96 @@
         list.appendChild(li);
       });
     }
-    $$("input[name='s']", form).forEach(function (i) { i.addEventListener("change", renderSummary); });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var req = $$("[required]", form), bad = null;
-      req.forEach(function (f) {
-        var invalid = !String(f.value).trim();
+    $$("input[name='s[]']", form).forEach(function (i) { i.addEventListener("change", renderSummary); });
+
+    function valor(id) { var el = $("#" + id); return el ? String(el.value).trim() : ""; }
+    function datos() {
+      return {
+        ph: valor("fPh"), unidades: valor("fUnits"), zona: valor("fZone"),
+        nombre: valor("fName"), contacto: valor("fContact"),
+        servicios: $$("input[name='s[]']:checked", form).map(function (i) { return B.services[i.value][0]; })
+      };
+    }
+    function mensajeWhatsApp() {
+      var d = datos(), l = ["Hola Entreinmuebles, quiero cotizar la administración de un PH."];
+      if (d.ph) l.push("PH: " + d.ph);
+      if (d.unidades) l.push("Unidades aproximadas: " + d.unidades);
+      if (d.zona) l.push("Ubicación: " + d.zona);
+      if (d.servicios.length) l.push("Servicios de interés: " + d.servicios.join(", "));
+      if (d.nombre) l.push("Nombre: " + d.nombre);
+      if (d.contacto) l.push("Contacto: " + d.contacto);
+      return "https://wa.me/" + form.getAttribute("data-wa") + "?text=" + encodeURIComponent(l.join("\n"));
+    }
+    function abrirWhatsApp() { window.open(mensajeWhatsApp(), "_blank", "noopener"); }
+    if (waBtn) waBtn.addEventListener("click", abrirWhatsApp);
+
+    function mostrar(tipo, texto, conWhatsApp) {
+      status.hidden = false;
+      status.className = "form-status is-" + tipo;
+      status.textContent = "";
+      var p = document.createElement("strong"); p.textContent = texto;
+      status.appendChild(p);
+      if (conWhatsApp) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "form-status-wa"; b.textContent = "Enviar por WhatsApp";
+        b.addEventListener("click", abrirWhatsApp);
+        status.appendChild(b);
+      }
+      status.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+    }
+
+    function validar() {
+      var bad = null;
+      $$("[required]", form).forEach(function (f) {
+        var v = String(f.value).trim(), invalid = !v;
+        if (!invalid && f.id === "fContact") {
+          invalid = !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^[+()0-9\s.-]{7,20}$/.test(v));
+        }
         f.classList.toggle("is-invalid", invalid);
+        f.setAttribute("aria-invalid", String(invalid));
         if (invalid && !bad) bad = f;
       });
-      if (bad) { bad.focus(); return; }
-      ok.hidden = false;
-      form.reset();
-      renderSummary();
-      ok.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      return bad;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = validar();
+      if (bad) {
+        mostrar("error", "Revisa los campos marcados.", false);
+        bad.focus();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando…";
+      fetch(form.getAttribute("action"), {
+        method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: false }; }).then(function (j) { j.status = r.status; return j; });
+      }).then(function (j) {
+        if (j.ok) {
+          mostrar("ok", "Gracias, te responderemos pronto.", false);
+          form.reset();
+          renderSummary();
+          if (t) t.value = String(Date.now());
+        } else {
+          mostrar("error", (j.mensaje || "No pudimos enviar tu solicitud.") + " Puedes enviarla por WhatsApp:", true);
+        }
+      }).catch(function () {
+        mostrar("error", "No pudimos enviar tu solicitud. Puedes enviarla por WhatsApp:", true);
+      }).then(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar solicitud";
+      });
     });
     $$("[required]", form).forEach(function (f) {
-      f.addEventListener("input", function () { f.classList.remove("is-invalid"); });
-      f.addEventListener("change", function () { f.classList.remove("is-invalid"); });
+      f.addEventListener("input", function () { f.classList.remove("is-invalid"); f.removeAttribute("aria-invalid"); });
+      f.addEventListener("change", function () { f.classList.remove("is-invalid"); f.removeAttribute("aria-invalid"); });
     });
+
+    // Resultado cuando el formulario se envió sin JavaScript
+    if (/[?&]enviado=1/.test(location.search)) mostrar("ok", "Gracias, te responderemos pronto.", false);
+    if (/[?&]error=1/.test(location.search)) mostrar("error", "No pudimos enviar tu solicitud. Puedes enviarla por WhatsApp:", true);
   });
 
   /* Mapa de PH por zona: imagen estática + puntos interactivos */

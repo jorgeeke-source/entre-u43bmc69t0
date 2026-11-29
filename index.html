@@ -616,10 +616,10 @@
       <a class="quote-alt" href="tel:+5073930771" data-c-href="tel">¿Prefieres llamar a la oficina? <strong data-c="tel">+507 393-0771</strong></a>
     </div>
 
-    <form class="qform reveal" id="qform" novalidate>
+    <form class="qform reveal" id="qform" action="enviar.php" method="post" data-wa="50764299011" data-c-wa="wa1" novalidate>
       <div class="field-row">
         <label for="fPh">Nombre del PH</label>
-        <input id="fPh" name="ph" type="text" autocomplete="off" required placeholder="Ej.: PH Torre Mar">
+        <input id="fPh" name="ph" type="text" autocomplete="off" maxlength="120" required placeholder="Ej.: PH Torre Mar">
       </div>
       <div class="field-row two">
         <div>
@@ -640,30 +640,38 @@
       <fieldset class="field-row">
         <legend>Servicios de interés</legend>
         <div class="chips" id="chips">
-          <label class="chip"><input type="checkbox" name="s" value="adm"><span>Administrativo</span></label>
-          <label class="chip"><input type="checkbox" name="s" value="ope"><span>Operativo</span></label>
-          <label class="chip"><input type="checkbox" name="s" value="leg"><span>Legal</span></label>
-          <label class="chip"><input type="checkbox" name="s" value="con"><span>Contable</span></label>
-          <label class="chip"><input type="checkbox" name="s" value="inf"><span>Informes a la Junta</span></label>
-          <label class="chip"><input type="checkbox" name="s" value="ana"><span>Análisis operativo</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="adm"><span>Administrativo</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="ope"><span>Operativo</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="leg"><span>Legal</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="con"><span>Contable</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="inf"><span>Informes a la Junta</span></label>
+          <label class="chip"><input type="checkbox" name="s[]" value="ana"><span>Análisis operativo</span></label>
         </div>
       </fieldset>
       <div class="field-row two">
         <div>
           <label for="fName">Tu nombre</label>
-          <input id="fName" name="nombre" type="text" autocomplete="name" required>
+          <input id="fName" name="nombre" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div>
           <label for="fContact">Teléfono o correo</label>
-          <input id="fContact" name="contacto" type="text" autocomplete="email" required>
+          <input id="fContact" name="contacto" type="text" autocomplete="email" maxlength="120" required aria-describedby="fContactHelp">
+          <small class="field-help" id="fContactHelp">Ej.: 6000-0000 o nombre@correo.com</small>
         </div>
       </div>
-      <button class="btn btn-solid btn-full" type="submit">Enviar solicitud</button>
-      <p class="form-note">Demo: este formulario solo simula el envío. No se guarda ni se envía ningún dato.</p>
-      <div class="form-ok" id="formOk" role="status" hidden>
-        <strong>¡Listo! Solicitud simulada.</strong>
-        <span>En la web final, el equipo recibiría tu solicitud. En esta demo no se envió nada.</span>
+      <div class="hp" aria-hidden="true">
+        <label for="fWeb">No llenar este campo</label>
+        <input id="fWeb" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
       </div>
+      <input id="fT" name="t" type="hidden" value="">
+      <div class="form-actions">
+        <button class="btn btn-solid" type="submit">Enviar solicitud</button>
+        <button class="btn btn-wa" type="button" id="qWa">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Enviar por WhatsApp</button>
+      </div>
+      <p class="form-note">Tus datos llegan al correo de Entreinmuebles y se usan solo para responder esta solicitud.</p>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
     </form>
   </div>
 </section>
