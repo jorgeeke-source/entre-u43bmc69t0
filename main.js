@@ -65,6 +65,66 @@
     window.addEventListener("scroll", function () { header.classList.toggle("is-scrolled", window.scrollY > 10); }, { passive: true });
   });
 
+  /* Hero: secuencia de 3 fotos en fundido (no corre con movimiento reducido) */
+  safe(function () {
+    var film = $("#heroFilm");
+    if (!film) return;
+    var slides = $$(".hero-slide", film);
+    var bars = $$("#heroProgress > span");
+    var label = $("#heroLabel");
+    if (reduced || slides.length < 2) return;
+    var idx = 0, timer = null, loaded = false, visible = true;
+    var STEP = 7000;
+
+    // Las fotos 2 y 3 se cargan después de la página, para no retrasar la primera
+    function loadRest() {
+      if (loaded) return;
+      loaded = true;
+      slides.slice(1).forEach(function (p) {
+        $$("source", p).forEach(function (s) { s.srcset = s.getAttribute("data-srcset"); });
+        var im = $("img", p);
+        im.src = im.getAttribute("data-src");
+      });
+    }
+
+    function go(n) {
+      var next = n % slides.length;
+      slides[idx].classList.remove("is-on");
+      slides[next].classList.add("is-on");
+      bars.forEach(function (b, k) {
+        b.classList.toggle("is-on", k === next);
+        b.classList.toggle("is-done", k < next);
+      });
+      label.classList.add("is-fading");
+      setTimeout(function () {
+        label.textContent = slides[next].getAttribute("data-label");
+        label.classList.remove("is-fading");
+      }, 500);
+      idx = next;
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      timer = setTimeout(function () { go(idx + 1); schedule(); }, STEP);
+    }
+    function pause(p) {
+      film.classList.toggle("is-paused", p);
+      if (p) clearTimeout(timer); else schedule();
+    }
+
+    if (document.readyState === "complete") setTimeout(loadRest, 800);
+    else window.addEventListener("load", function () { setTimeout(loadRest, 800); });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        pause(!visible);
+      }, { threshold: 0.2 }).observe(film);
+    }
+    document.addEventListener("visibilitychange", function () { pause(document.hidden || !visible); });
+    schedule();
+  });
+
   /* Aparición al hacer scroll */
   safe(function () {
     var els = $$(".reveal");

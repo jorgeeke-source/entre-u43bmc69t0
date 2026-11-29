@@ -165,7 +165,7 @@ p { margin: 0 0 1em; }
 .hero-phone { display: inline-block; margin-top: 22px; font-size: 15px; color: var(--mist); text-decoration: none; }
 .hero-phone strong { color: var(--paper); border-bottom: 1px solid var(--orange); }
 
-.hero-visual { position: relative; justify-self: end; width: min(100%, 470px); }
+.hero-visual { position: relative; justify-self: end; width: min(100%, 520px); }
 .hero-frame { position: relative; }
 .hero-film {
   position: relative; aspect-ratio: 3 / 4; overflow: hidden;
@@ -174,15 +174,24 @@ p { margin: 0 0 1em; }
   background: var(--slate);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
 }
-.hero-img {
-  width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%;
-  animation: kenburns 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.hero-slide.is-on { opacity: 1; }
+.hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); will-change: transform; }
+.hero-slide.is-on .hero-img { animation: kenburns 9s ease-out forwards; }
+.hero-slide:nth-child(1) .hero-img { transform-origin: 50% 25%; }
+.hero-slide:nth-child(2) .hero-img { transform-origin: 30% 60%; }
+.hero-slide:nth-child(3) .hero-img { transform-origin: 70% 40%; }
 @keyframes kenburns {
-  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
-  100% { transform: scale(1.16) translate3d(-2.5%, 2%, 0); }
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.15); }
 }
+.hero-progress { position: absolute; left: 16px; right: 16px; bottom: 44px; z-index: 2; display: flex; gap: 6px; }
+.hero-progress > span { flex: 1; height: 2px; border-radius: 2px; background: rgba(245, 243, 239, .28); overflow: hidden; }
+.hero-progress i { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+.hero-progress .is-done i { transform: scaleX(1); }
+.hero-progress .is-on i { animation: heroProg 7s linear forwards; }
+.hero-film.is-paused .hero-progress .is-on i, .hero-film.is-paused .hero-slide.is-on .hero-img { animation-play-state: paused; }
+@keyframes heroProg { to { transform: scaleX(1); } }
 .hero-sweep {
   position: absolute; inset: -40%;
   background: linear-gradient(105deg, transparent 42%, rgba(255, 196, 150, .22) 50%, transparent 58%);
@@ -193,7 +202,8 @@ p { margin: 0 0 1em; }
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(18, 23, 29, 0) 45%, rgba(18, 23, 29, .55) 100%);
 }
-.hero-caption { position: absolute; left: 16px; bottom: 14px; font-size: 11px; color: rgba(245, 243, 239, .7); letter-spacing: .03em; }
+.hero-caption { position: absolute; left: 16px; bottom: 16px; z-index: 2; font-size: 12.5px; font-weight: 600; color: var(--paper); letter-spacing: .02em; transition: opacity .5s; }
+.hero-caption.is-fading { opacity: 0; }
 .hero-slabs { position: absolute; left: -64px; bottom: 8%; width: 130px; pointer-events: none; }
 .slab path { fill: none; stroke: var(--orange); stroke-width: 2; }
 .slab.s2 path { stroke: rgba(245, 243, 239, .5); }
@@ -592,6 +602,7 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
   .hero-slabs { left: auto; right: -20px; bottom: -36px; width: 96px; }
   .hero-chip { right: 10px; top: auto; bottom: 18px; }
   .hero-caption { display: none; }
+  .hero-progress { right: auto; width: 38%; bottom: 22px; }
   .trust-inner { grid-template-columns: 1fr; }
   .about-grid, .all, .map-layout, .quote-grid, .faq-grid, .contact-grid, .ba-body { grid-template-columns: 1fr; }
   .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
@@ -635,6 +646,7 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-img, .hero-sweep, .slab, .pin-pulse, .scroll-cue span, .lb[open] { animation: none !important; }
+  .hero-progress { display: none; }
   .hero-sweep { display: none; }
   [data-depth] { transform: none !important; }
 }
