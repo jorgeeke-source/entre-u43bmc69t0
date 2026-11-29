@@ -287,6 +287,20 @@ section { position: relative; }
 .all-list p { margin: 0; font-size: 15px; color: var(--slate); }
 .all-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
+/* TRIVALI */
+.trivali { padding: clamp(72px, 9vw, 120px) 0; background: var(--paper-2); }
+.trivali-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.trivali-copy > p { color: var(--slate); max-width: 58ch; }
+.trivali-quote { margin: 26px 0 30px; padding: 18px 22px; border-left: 4px solid var(--orange); background: var(--white); border-radius: var(--radius); font-size: 17px; font-weight: 550; line-height: 1.5; }
+.trivali-quote cite { display: block; margin-top: 8px; font-size: 13.5px; font-style: normal; color: var(--steel); font-weight: 600; }
+.trivali-card { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: #1d2438; color: var(--paper); box-shadow: var(--shadow); display: grid; gap: 22px; }
+.trivali-card img { width: 120px; height: 120px; border-radius: 18px; }
+.trivali-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.trivali-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+.t-ico { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: linear-gradient(135deg, #4fd1e8, #a66cff); position: relative; }
+.t-ico::after { content: ""; position: absolute; left: 7px; top: 5px; width: 5px; height: 9px; border: solid #1d2438; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.trivali-note { margin: 0; font-size: 13.5px; color: var(--mist); }
+
 /* Banda CTA */
 .cta-band { background: var(--orange); color: #fff; position: relative; overflow: hidden; }
 .cta-band::after {
@@ -621,7 +635,7 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
   .hero-caption { display: none; }
   .hero-progress { right: auto; width: 38%; bottom: 22px; }
   .trust-inner { grid-template-columns: 1fr; }
-  .about-grid, .all, .map-layout, .quote-grid, .faq-grid, .contact-grid, .ba-body { grid-template-columns: 1fr; }
+  .about-grid, .all, .map-layout, .quote-grid, .faq-grid, .contact-grid, .ba-body, .trivali-grid { grid-template-columns: 1fr; }
   .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
   .reports-bg { background-image: image-set(url("assets/img/inf-fondo-800.avif") type("image/avif"), url("assets/img/inf-fondo-800.webp") type("image/webp")); background-position: 52% 42%; background-size: auto 70%; background-repeat: no-repeat; }
   .about-collage { height: 440px; }
