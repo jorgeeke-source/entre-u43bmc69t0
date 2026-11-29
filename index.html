@@ -28,7 +28,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-1-480.avif 480w, assets/img/hero-1-750.avif 750w" imagesizes="(max-width: 860px) 100vw, 44vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261201">
+<link rel="stylesheet" href="styles.css?v=20261202">
 <script type="application/ld+json" id="ld-negocio">
 {
  "@context": "https://schema.org",
@@ -243,6 +243,7 @@
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
+      <a href="#trivali">Trivali</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-solid nav-cta" href="#cotizar">Solicitar cotización</a>
@@ -391,11 +392,11 @@
   </div>
 </section>
 
-<!-- TRIVALI · revisar: texto basado solo en el artículo "Transparencia y tecnología: el PH del futuro se construye hoy" (Entre Inmuebles) -->
-<section class="trivali" id="trivali" aria-labelledby="trivaliTitle">
+<!-- 04 · TRIVALI · revisar: texto basado solo en el artículo "Transparencia y tecnología: el PH del futuro se construye hoy" (Entre Inmuebles) -->
+<section class="trivali" id="trivali" data-floor="04" data-name="Trivali" aria-labelledby="trivaliTitle">
   <div class="wrap trivali-grid">
     <div class="trivali-copy">
-      <p class="kicker reveal">Tecnología · Trivali</p>
+      <p class="kicker reveal"><span>04</span> Tecnología · Trivali</p>
       <h2 class="reveal" id="trivaliTitle">Información clara para residentes y juntas directivas.</h2>
       <p class="reveal">En Entreinmuebles usamos Trivali, una aplicación de gestión para propiedades horizontales. Con Trivali, los residentes pueden consultar los comunicados de la administración, reportar una incidencia y dar seguimiento a su atención desde el celular.</p>
       <p class="reveal">Para la administración, tener los reportes y sus respuestas en un mismo lugar facilita explicar qué se ha atendido y qué sigue en proceso.</p>
@@ -425,18 +426,18 @@
   </div>
 </div>
 
-<!-- 04 · PROYECTOS + MAPA -->
-<section class="projects" id="proyectos" data-floor="04" data-name="Proyectos">
+<!-- 05 · PROYECTOS + MAPA -->
+<section class="projects" id="proyectos" data-floor="05" data-name="Proyectos">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker reveal"><span>04</span> Proyectos</p>
+      <p class="kicker reveal"><span>05</span> Proyectos</p>
       <h2 class="reveal">PH que administramos, por zona.</h2>
-      <p class="sec-lead reveal">Toca un punto del mapa para ver cada PH. Ubicación aproximada por zona, sin direcciones exactas.</p>
+      <p class="sec-lead reveal">Ubicación aproximada por zona, sin direcciones exactas.</p>
     </div>
     <div class="map-layout">
       <div class="map-shell reveal">
         <div id="mapa" class="map" role="region" aria-label="Mapa de PH por zona en Ciudad de Panamá">
-          <img class="map-img" src="assets/img/mapa-zonas.webp" srcset="assets/img/mapa-zonas-800.webp 524w, assets/img/mapa-zonas.webp 1049w" sizes="(max-width: 860px) 92vw, 680px" width="1049" height="849" alt="Mapa de Ciudad de Panamá con los PH marcados por zona" loading="lazy" decoding="async">
+          <img class="map-img" src="assets/img/mapa-zonas.webp" srcset="assets/img/mapa-zonas-800.webp 798w, assets/img/mapa-zonas.webp 1596w" sizes="(max-width: 1240px) 92vw, 1180px" width="1596" height="967" alt="Mapa de Ciudad de Panamá con los PH marcados por zona" loading="lazy" decoding="async">
           <div class="map-pins" id="mapPins"></div>
           <div class="map-card" id="mapCard" aria-live="polite"></div>
           <span class="map-credit">Mapa base © colaboradores de OpenStreetMap</span>
@@ -449,26 +450,21 @@
         <li><button class="ph-card" data-id="vivendi"><img src="assets/img/ph-vivendi.webp" srcset="assets/img/ph-vivendi-400.webp 400w, assets/img/ph-vivendi.webp 528w" sizes="(max-width: 860px) 45vw, 80px" width="528" height="453" alt="Piscinas del PH Vivendi Green" loading="lazy" decoding="async"><span class="ph-info"><strong>PH Vivendi Green</strong><span>Edison Park · 240 unidades</span></span></button></li>
         <li><button class="ph-card" data-id="element"><img src="assets/img/ph-element.webp" srcset="assets/img/ph-element-400.webp 400w, assets/img/ph-element.webp 500w" sizes="(max-width: 860px) 45vw, 80px" width="500" height="500" alt="Fachada del PH Element Tower" loading="lazy" decoding="async"><span class="ph-info"><strong>PH Element Tower</strong><span>Av. Balboa · 112 apartamentos</span></span></button></li>
         <li><button class="ph-card" data-id="creta"><img src="assets/img/ph-creta.webp" srcset="assets/img/ph-creta-400.webp 400w, assets/img/ph-creta.webp 600w" sizes="(max-width: 860px) 45vw, 80px" width="600" height="800" alt="Torre del PH Creta" loading="lazy" decoding="async"><span class="ph-info"><strong>PH Creta</strong><span>Chanis</span></span></button></li>
-      </ul>
-    </div>
-    <div class="ph-more">
-      <h3 class="reveal">Más PH que administramos</h3>
-      <ul class="ph-more-list">
-        <li class="reveal"><span class="ph-mark" aria-hidden="true"></span><span><strong>PH Yacht Club</strong><span>Administración de PH</span></span></li>
-        <li class="reveal"><span class="ph-mark" aria-hidden="true"></span><span><strong>PH Marina Park</strong><span>Administración de PH</span></span></li>
-        <li class="reveal"><span class="ph-mark" aria-hidden="true"></span><span><strong>PH Coco Place</strong><span>Administración de PH</span></span></li>
-        <li class="reveal"><span class="ph-mark" aria-hidden="true"></span><span><strong>PH Parque de Versalle</strong><span>Administración de PH</span></span></li>
+        <li><button class="ph-card" data-id="yacht"><span class="ph-thumb" aria-hidden="true"><span class="ph-mark">7</span></span><span class="ph-info"><strong>PH Yacht Club</strong><span>Av. Balboa, Bella Vista</span></span></button></li>
+        <li><button class="ph-card" data-id="marina"><span class="ph-thumb" aria-hidden="true"><span class="ph-mark">8</span></span><span class="ph-info"><strong>PH Marina Park</strong><span>Av. Balboa, Bella Vista</span></span></button></li>
+        <li><button class="ph-card" data-id="coco"><span class="ph-thumb" aria-hidden="true"><span class="ph-mark">9</span></span><span class="ph-info"><strong>PH Coco Place</strong><span>Coco del Mar</span></span></button></li>
+        <li><button class="ph-card" data-id="versalle"><span class="ph-thumb" aria-hidden="true"><span class="ph-mark">10</span></span><span class="ph-info"><strong>PH Parque de Versalle</strong><span>Versalles, Juan Díaz</span></span></button></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 05 · ANTES Y DESPUÉS (informe operativo) -->
-<section class="reports" id="informes" data-floor="05" data-name="Informes">
+<!-- 06 · ANTES Y DESPUÉS (informe operativo) -->
+<section class="reports" id="informes" data-floor="06" data-name="Informes">
   <div class="reports-bg" data-depth="0.12" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head light">
-      <p class="kicker reveal"><span>05</span> Informes operativos · Antes y después</p>
+      <p class="kicker reveal"><span>06</span> Informes operativos · Antes y después</p>
       <h2 class="reveal">Mantenimiento que se ve.</h2>
       <p class="sec-lead reveal">Reparaciones, pintura, impermeabilización y mantenimiento de ascensores, piscina, bombas y áreas comunes, documentados con fotos en los informes de gestión operativa.</p>
     </div>
@@ -517,7 +513,7 @@
       <div class="sec-head light">
         <p class="kicker reveal">Galería</p>
         <h2 class="reveal" id="galTitle">Así se ve el trabajo diario.</h2>
-        <p class="sec-lead reveal">Limpieza, mantenimiento técnico e inspecciones en los PH que administramos. Toca una foto para verla en grande.</p>
+        <p class="sec-lead reveal">Limpieza, mantenimiento técnico e inspecciones en los PH que administramos.</p>
       </div>
     </div>
     <ul class="g-grid" id="gGrid">
@@ -591,11 +587,11 @@
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Foto siguiente">&#8250;</button>
 </dialog>
 
-<!-- 06 · RESEÑAS -->
-<section class="reviews" id="resenas" data-floor="06" data-name="Reseñas">
+<!-- 07 · RESEÑAS -->
+<section class="reviews" id="resenas" data-floor="07" data-name="Reseñas">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker reveal"><span>06</span> Lo que dicen nuestros clientes</p>
+      <p class="kicker reveal"><span>07</span> Lo que dicen nuestros clientes</p>
       <h2 class="reveal">En palabras de nuestros clientes.</h2>
     </div>
     <div class="rev-grid">
@@ -627,17 +623,16 @@
         <span class="rev-link" aria-hidden="true">Ver en Google Maps ↗</span>
       </a>
     </div>
-    <p class="rev-src">Toca un testimonio para abrir la ficha de Entreinmuebles en Google Maps.</p>
   </div>
 </section>
 
-<!-- 07 · COTIZADOR -->
-<section class="quote" id="cotizar" data-floor="07" data-name="Cotizar">
+<!-- 08 · COTIZADOR -->
+<section class="quote" id="cotizar" data-floor="08" data-name="Cotizar">
   <div class="wrap quote-grid">
     <div class="quote-copy">
-      <p class="kicker reveal"><span>07</span> Cotizador</p>
+      <p class="kicker reveal"><span>08</span> Cotizador</p>
       <h2 class="reveal">Cotiza la administración de tu PH.</h2>
-      <p class="reveal">Cuéntanos lo básico y te contactamos. Elige las áreas que te interesan y verás qué incluye cada una.</p>
+      <p class="reveal">Cuéntanos lo básico y te contactamos.</p>
       <div class="quote-summary reveal" id="quoteSummary" aria-live="polite">
         <h3>Tu selección</h3>
         <ul id="summaryList"><li class="muted">Aún no eliges áreas.</li></ul>
@@ -705,11 +700,11 @@
   </div>
 </section>
 
-<!-- 08 · PREGUNTAS FRECUENTES -->
-<section class="faq" id="preguntas" data-floor="08" data-name="Preguntas">
+<!-- 09 · PREGUNTAS FRECUENTES -->
+<section class="faq" id="preguntas" data-floor="09" data-name="Preguntas">
   <div class="wrap faq-grid">
     <div>
-      <p class="kicker reveal"><span>08</span> Preguntas frecuentes</p>
+      <p class="kicker reveal"><span>09</span> Preguntas frecuentes</p>
       <h2 class="reveal">Lo que suelen preguntar las Juntas Directivas.</h2>
     </div>
     <div class="faq-list">
@@ -733,11 +728,11 @@
   </div>
 </section>
 
-<!-- 09 · CONTACTO -->
-<section class="contact" id="contacto" data-floor="09" data-name="Contacto">
+<!-- 10 · CONTACTO -->
+<section class="contact" id="contacto" data-floor="10" data-name="Contacto">
   <div class="wrap contact-grid">
     <div>
-      <p class="kicker reveal"><span>09</span> Contacto y ubicación</p>
+      <p class="kicker reveal"><span>10</span> Contacto y ubicación</p>
       <h2 class="reveal">Hablemos de tu PH.</h2>
       <ul class="contact-list">
         <li class="reveal">
@@ -791,7 +786,7 @@
       </address>
     </div>
     <nav aria-label="Pie de página">
-      <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#informes">Informes</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a>
+      <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#trivali">Trivali</a><a href="#proyectos">Proyectos</a><a href="#informes">Informes</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a>
     </nav>
     <div class="f-social">
           <a href="https://www.facebook.com/people/Entreinmueblespty/100066418302981/" data-c-href="fb" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Entreinmuebles (pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9Z"/></svg></a>
@@ -818,6 +813,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script defer src="main.js?v=20261201"></script>
+<script defer src="main.js?v=20261202"></script>
 </body>
 </html>
