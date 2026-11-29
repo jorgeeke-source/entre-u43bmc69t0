@@ -174,25 +174,6 @@
       t.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=";
     })();
 
-    // Filtros
-    $$(".g-filters button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = b.getAttribute("data-filter");
-        $$(".g-filters button").forEach(function (o) {
-          var on = o === b;
-          o.classList.toggle("is-on", on);
-          o.setAttribute("aria-pressed", String(on));
-        });
-        items.forEach(function (it) {
-          var show = f === "all" || it.getAttribute("data-cat") === f;
-          it.classList.toggle("is-hidden", !show);
-          it.classList.remove("is-in");
-          if (show && !reduced) { void it.offsetWidth; it.classList.add("is-in"); }
-        });
-        visible = items.filter(function (it) { return !it.classList.contains("is-hidden"); });
-      });
-    });
-
     // Video de la cuadrícula: solo se reproduce mientras se ve (nunca con movimiento reducido)
     var tileVideo = $(".g-video", grid);
     if (tileVideo && !reduced && "IntersectionObserver" in window) {
