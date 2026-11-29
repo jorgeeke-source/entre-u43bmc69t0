@@ -466,6 +466,11 @@ picture { display: block; }
 .rev-seal small { font-size: 11px; color: var(--steel); }
 .rev { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s; }
 .rev:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+a.rev, a.rev-seal { text-decoration: none; color: inherit; }
+a.rev-seal { color: var(--paper); transition: transform .4s var(--ease), box-shadow .4s; }
+a.rev-seal:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.rev-fig { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; height: 100%; }
+.rev-link { font-size: 13.5px; font-weight: 600; color: var(--orange-deep); }
 .rev blockquote { margin: 0; font-size: 16.5px; line-height: 1.55; position: relative; padding-top: 26px; }
 .rev blockquote::before { content: "“"; position: absolute; top: -14px; left: -2px; font-size: 64px; line-height: 1; color: var(--orange); font-weight: 800; }
 .rev figcaption { display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--line); }
