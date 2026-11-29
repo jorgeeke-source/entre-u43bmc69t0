@@ -23,8 +23,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-torre.webp" imagesrcset="assets/img/hero-torre-640.webp 640w, assets/img/hero-torre.webp 960w" imagesizes="(max-width: 860px) 100vw, 44vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261023f">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-torre-640.avif 640w, assets/img/hero-torre-960.avif 960w" imagesizes="(max-width: 860px) 100vw, 44vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261129c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,7 +100,7 @@
     <div class="hero-visual">
       <div class="hero-frame" data-depth="0.08">
         <div class="hero-film" aria-hidden="true">
-          <img class="hero-img" src="assets/img/hero-torre.webp" srcset="assets/img/hero-torre-640.webp 640w, assets/img/hero-torre.webp 960w" sizes="(max-width: 860px) 100vw, 44vw" width="960" height="1280" alt="" fetchpriority="high">
+          <picture><source type="image/avif" srcset="assets/img/hero-torre-640.avif 640w, assets/img/hero-torre-960.avif 960w" sizes="(max-width: 860px) 100vw, 44vw"><source type="image/webp" srcset="assets/img/hero-torre-640.webp 640w, assets/img/hero-torre-960.webp 960w" sizes="(max-width: 860px) 100vw, 44vw"><img class="hero-img" src="assets/img/hero-torre-960.webp" width="960" height="1280" alt="" fetchpriority="high" decoding="async"></picture>
           <span class="hero-sweep"></span>
           <span class="hero-grain"></span>
         </div>
@@ -148,9 +148,9 @@
       </ol>
     </div>
     <div class="about-collage" aria-label="El equipo en campo">
-      <figure class="ph ph-a" data-depth="-0.08"><img src="assets/img/campo-bombas.webp" srcset="assets/img/campo-bombas-400.webp 400w, assets/img/campo-bombas.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Equipo de Entreinmuebles revisando un cuarto de bombas" loading="lazy" decoding="async"></figure>
-      <figure class="ph ph-b" data-depth="0.06"><img src="assets/img/equipo-informe.webp" srcset="assets/img/equipo-informe-400.webp 400w, assets/img/equipo-informe.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Presentación de información financiera ante una pantalla" loading="lazy" decoding="async"></figure>
-      <figure class="ph ph-c" data-depth="0.14"><img src="assets/img/campo-inspeccion.webp" srcset="assets/img/campo-inspeccion-400.webp 400w, assets/img/campo-inspeccion.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Inspección en exteriores de un edificio" loading="lazy" decoding="async"></figure>
+      <figure class="ph ph-a" data-depth="-0.08"><picture><source type="image/avif" srcset="assets/img/nos-bombas-400.avif 400w, assets/img/nos-bombas-800.avif 800w" sizes="(max-width: 860px) 56vw, 330px"><source type="image/webp" srcset="assets/img/nos-bombas-400.webp 400w, assets/img/nos-bombas-800.webp 800w" sizes="(max-width: 860px) 56vw, 330px"><img src="assets/img/nos-bombas-800.webp" width="800" height="1067" alt="Equipo de Entreinmuebles explicando el funcionamiento de un cuarto de bombas" loading="lazy" decoding="async"></picture></figure>
+      <figure class="ph ph-b" data-depth="0.06"><picture><source type="image/avif" srcset="assets/img/nos-supervision-400.avif 400w, assets/img/nos-supervision-800.avif 800w" sizes="(max-width: 860px) 40vw, 240px"><source type="image/webp" srcset="assets/img/nos-supervision-400.webp 400w, assets/img/nos-supervision-800.webp 800w" sizes="(max-width: 860px) 40vw, 240px"><img src="assets/img/nos-supervision-800.webp" width="800" height="939" alt="Supervisora de Entreinmuebles revisando la limpieza de un lobby" loading="lazy" decoding="async"></picture></figure>
+      <figure class="ph ph-c" data-depth="0.14"><picture><source type="image/avif" srcset="assets/img/nos-bombas2-400.avif 400w, assets/img/nos-bombas2-800.avif 800w" sizes="(max-width: 860px) 46vw, 280px"><source type="image/webp" srcset="assets/img/nos-bombas2-400.webp 400w, assets/img/nos-bombas2-800.webp 800w" sizes="(max-width: 860px) 46vw, 280px"><img src="assets/img/nos-bombas2-800.webp" width="800" height="563" alt="Cuarto de bombas con tuberías y válvulas en orden" loading="lazy" decoding="async"></picture></figure>
     </div>
   </div>
 </section>
@@ -311,18 +311,146 @@
 </section>
 
 <!-- En campo -->
-<section class="field" aria-label="En campo y en el sector">
-  <div class="field-track" id="fieldTrack">
-    <figure><img src="assets/img/campo-tuberias.webp" srcset="assets/img/campo-tuberias-400.webp 400w, assets/img/campo-tuberias.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Revisión de tuberías en un balcón técnico" loading="lazy" decoding="async"><figcaption>Revisión de instalaciones</figcaption></figure>
-    <figure><img src="assets/img/campo-aire.webp" srcset="assets/img/campo-aire-400.webp 400w, assets/img/campo-aire.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Técnico dando mantenimiento a un aire acondicionado" loading="lazy" decoding="async"><figcaption>Mantenimiento de equipos</figcaption></figure>
-    <figure><img src="assets/img/campo-piscina.webp" srcset="assets/img/campo-piscina-400.webp 400w, assets/img/campo-piscina.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="600" alt="Recorrido por la terraza y piscina de un PH" loading="lazy" decoding="async"><figcaption>Recorrido de áreas comunes</figcaption></figure>
-    <figure><img src="assets/img/campo-bomba-vertical.webp" srcset="assets/img/campo-bomba-vertical-400.webp 400w, assets/img/campo-bomba-vertical.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="1067" alt="Inspección de una bomba vertical" loading="lazy" decoding="async"><figcaption>Cuarto de bombas</figcaption></figure>
-    <figure><img src="assets/img/sector-stand.webp" srcset="assets/img/sector-stand-400.webp 400w, assets/img/sector-stand.webp 800w" sizes="240px" width="800" height="1067" alt="Stand de Entreinmuebles en una feria del sector" loading="lazy" decoding="async"><figcaption>En ferias del sector</figcaption></figure>
-    <figure><img src="assets/img/sector-congreso.webp" srcset="assets/img/sector-congreso-400.webp 400w, assets/img/sector-congreso.webp 800w" sizes="240px" width="800" height="1067" alt="Integrantes del equipo en un congreso de Facility Management" loading="lazy" decoding="async"><figcaption>Congreso de Facility Management</figcaption></figure>
-    <figure><img src="assets/img/sector-foro.webp" srcset="assets/img/sector-foro-400.webp 400w, assets/img/sector-foro.webp 800w" sizes="240px" width="800" height="1067" alt="Foro sobre mantenimiento en la propiedad horizontal" loading="lazy" decoding="async"><figcaption>Foro de mantenimiento en PH</figcaption></figure>
-    <figure><img src="assets/img/equipo-grupo.webp" srcset="assets/img/equipo-grupo-400.webp 400w, assets/img/equipo-grupo.webp 800w" sizes="(max-width: 860px) 50vw, 300px" width="800" height="600" alt="Equipo de Entreinmuebles" loading="lazy" decoding="async"><figcaption>El equipo</figcaption></figure>
+<section class="gallery" id="galeria" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="gal-head">
+      <div class="sec-head light">
+        <p class="kicker reveal">Galería</p>
+        <h2 class="reveal" id="galTitle">Así se ve el trabajo diario.</h2>
+        <p class="sec-lead reveal">Mantenimiento, áreas comunes y equipo en los PH que administramos. Toca una foto para verla en grande.</p>
+      </div>
+      <div class="g-filters" role="group" aria-label="Filtrar galería">
+        <button type="button" class="is-on" data-filter="all" aria-pressed="true">Todo</button>
+        <button type="button" data-filter="mant" aria-pressed="false">Mantenimiento</button>
+        <button type="button" data-filter="areas" aria-pressed="false">Áreas comunes</button>
+        <button type="button" data-filter="equipo" aria-pressed="false">Equipo</button>
+        <button type="button" data-filter="sector" aria-pressed="false">Sector</button>
+      </div>
+    </div>
+    <ul class="g-grid" id="gGrid">
+      <li class="g-item g-wide" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-piramide-1599" data-w="1599" data-h="727" aria-label="Ampliar: Limpieza de cubierta de vidrio en altura">
+          <picture><source type="image/avif" srcset="assets/img/gal-piramide-480.avif 480w, assets/img/gal-piramide-960.avif 960w, assets/img/gal-piramide-1599.avif 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-piramide-480.webp 480w, assets/img/gal-piramide-960.webp 960w, assets/img/gal-piramide-1599.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-piramide-960.webp" width="1599" height="727" alt="Limpieza de cubierta de vidrio en altura" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Limpieza de cubierta de vidrio en altura</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="areas">
+        <button class="g-btn" type="button" data-full="assets/img/gal-lobby-1599" data-w="1599" data-h="899" aria-label="Ampliar: Lobby de un PH en administración">
+          <picture><source type="image/avif" srcset="assets/img/gal-lobby-480.avif 480w, assets/img/gal-lobby-960.avif 960w, assets/img/gal-lobby-1599.avif 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-lobby-480.webp 480w, assets/img/gal-lobby-960.webp 960w, assets/img/gal-lobby-1599.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-lobby-960.webp" width="1599" height="899" alt="Lobby de un PH en administración" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Lobby de un PH en administración</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="equipo">
+        <button class="g-btn" type="button" data-full="assets/img/gal-supervision-1200" data-w="1200" data-h="1600" aria-label="Ampliar: Supervisión de limpieza en el lobby">
+          <picture><source type="image/avif" srcset="assets/img/gal-supervision-480.avif 480w, assets/img/gal-supervision-960.avif 960w, assets/img/gal-supervision-1200.avif 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-supervision-480.webp 480w, assets/img/gal-supervision-960.webp 960w, assets/img/gal-supervision-1200.webp 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-supervision-960.webp" width="1200" height="1600" alt="Supervisión de limpieza en el lobby" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Supervisión de limpieza en el lobby</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-bombas-1280" data-w="1280" data-h="720" aria-label="Ampliar: Cuarto de bombas">
+          <picture><source type="image/avif" srcset="assets/img/gal-bombas-480.avif 480w, assets/img/gal-bombas-960.avif 960w, assets/img/gal-bombas-1280.avif 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-bombas-480.webp 480w, assets/img/gal-bombas-960.webp 960w, assets/img/gal-bombas-1280.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-bombas-960.webp" width="1280" height="720" alt="Cuarto de bombas" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Cuarto de bombas</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-video="assets/video/lavado" aria-label="Ver video: Lavado a presión de áreas comunes">
+          <video class="g-video" muted loop playsinline preload="none" width="480" height="640" poster="assets/video/lavado-poster.webp" aria-hidden="true"><source src="assets/video/lavado.webm" type="video/webm"><source src="assets/video/lavado.mp4" type="video/mp4"></video>
+          <span class="g-play" aria-hidden="true"></span>
+          <span class="g-cap">Lavado a presión de áreas comunes</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="areas">
+        <button class="g-btn" type="button" data-full="assets/img/gal-piscina-960" data-w="960" data-h="1280" aria-label="Ampliar: Piscina de un PH en administración">
+          <picture><source type="image/avif" srcset="assets/img/gal-piscina-480.avif 480w, assets/img/gal-piscina-960.avif 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-piscina-480.webp 480w, assets/img/gal-piscina-960.webp 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-piscina-960.webp" width="960" height="1280" alt="Piscina de un PH en administración" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Piscina de un PH en administración</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-ascensor-1200" data-w="1200" data-h="1600" aria-label="Ampliar: Mantenimiento de ascensores">
+          <picture><source type="image/avif" srcset="assets/img/gal-ascensor-480.avif 480w, assets/img/gal-ascensor-960.avif 960w, assets/img/gal-ascensor-1200.avif 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-ascensor-480.webp 480w, assets/img/gal-ascensor-960.webp 960w, assets/img/gal-ascensor-1200.webp 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-ascensor-960.webp" width="1200" height="1600" alt="Mantenimiento de ascensores" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Mantenimiento de ascensores</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-ventanales-1600" data-w="1600" data-h="901" aria-label="Ampliar: Limpieza de ventanales en terraza">
+          <picture><source type="image/avif" srcset="assets/img/gal-ventanales-480.avif 480w, assets/img/gal-ventanales-960.avif 960w, assets/img/gal-ventanales-1600.avif 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-ventanales-480.webp 480w, assets/img/gal-ventanales-960.webp 960w, assets/img/gal-ventanales-1600.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-ventanales-960.webp" width="1600" height="901" alt="Limpieza de ventanales en terraza" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Limpieza de ventanales en terraza</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="areas">
+        <button class="g-btn" type="button" data-full="assets/img/gal-juegos-1280" data-w="1280" data-h="960" aria-label="Ampliar: Área de juegos de agua">
+          <picture><source type="image/avif" srcset="assets/img/gal-juegos-480.avif 480w, assets/img/gal-juegos-960.avif 960w, assets/img/gal-juegos-1280.avif 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-juegos-480.webp 480w, assets/img/gal-juegos-960.webp 960w, assets/img/gal-juegos-1280.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-juegos-960.webp" width="1280" height="960" alt="Área de juegos de agua" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Área de juegos de agua</span>
+        </button>
+      </li>
+      <li class="g-item " data-cat="equipo">
+        <button class="g-btn" type="button" data-full="assets/img/gal-equipo-960" data-w="960" data-h="975" aria-label="Ampliar: Parte de nuestro equipo">
+          <picture><source type="image/avif" srcset="assets/img/gal-equipo-480.avif 480w, assets/img/gal-equipo-960.avif 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-equipo-480.webp 480w, assets/img/gal-equipo-960.webp 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-equipo-960.webp" width="960" height="975" alt="Parte de nuestro equipo" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Parte de nuestro equipo</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-medicion-1200" data-w="1200" data-h="1600" aria-label="Ampliar: Medición en el área de piscina">
+          <picture><source type="image/avif" srcset="assets/img/gal-medicion-480.avif 480w, assets/img/gal-medicion-960.avif 960w, assets/img/gal-medicion-1200.avif 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-medicion-480.webp 480w, assets/img/gal-medicion-960.webp 960w, assets/img/gal-medicion-1200.webp 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-medicion-960.webp" width="1200" height="1600" alt="Medición en el área de piscina" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Medición en el área de piscina</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="areas">
+        <button class="g-btn" type="button" data-full="assets/img/gal-fachada-1600" data-w="1600" data-h="900" aria-label="Ampliar: Fachada y jardines de un PH">
+          <picture><source type="image/avif" srcset="assets/img/gal-fachada-480.avif 480w, assets/img/gal-fachada-960.avif 960w, assets/img/gal-fachada-1600.avif 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-fachada-480.webp 480w, assets/img/gal-fachada-960.webp 960w, assets/img/gal-fachada-1600.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-fachada-960.webp" width="1600" height="900" alt="Fachada y jardines de un PH" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Fachada y jardines de un PH</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-cupula-1200" data-w="1200" data-h="1600" aria-label="Ampliar: Trabajo en altura con arnés y casco">
+          <picture><source type="image/avif" srcset="assets/img/gal-cupula-480.avif 480w, assets/img/gal-cupula-960.avif 960w, assets/img/gal-cupula-1200.avif 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-cupula-480.webp 480w, assets/img/gal-cupula-960.webp 960w, assets/img/gal-cupula-1200.webp 1200w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-cupula-960.webp" width="1200" height="1600" alt="Trabajo en altura con arnés y casco" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Trabajo en altura con arnés y casco</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="sector">
+        <button class="g-btn" type="button" data-full="assets/img/gal-stand-960" data-w="960" data-h="1280" aria-label="Ampliar: Stand de Entreinmuebles en una feria del sector">
+          <picture><source type="image/avif" srcset="assets/img/gal-stand-480.avif 480w, assets/img/gal-stand-960.avif 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-stand-480.webp 480w, assets/img/gal-stand-960.webp 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-stand-960.webp" width="960" height="1280" alt="Stand de Entreinmuebles en una feria del sector" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Stand de Entreinmuebles en una feria del sector</span>
+        </button>
+      </li>
+      <li class="g-item " data-cat="areas">
+        <button class="g-btn" type="button" data-full="assets/img/gal-recepcion-959" data-w="959" data-h="899" aria-label="Ampliar: Recepción de un PH">
+          <picture><source type="image/avif" srcset="assets/img/gal-recepcion-480.avif 480w, assets/img/gal-recepcion-959.avif 959w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-recepcion-480.webp 480w, assets/img/gal-recepcion-959.webp 959w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-recepcion-959.webp" width="959" height="899" alt="Recepción de un PH" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Recepción de un PH</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-aire-960" data-w="960" data-h="1280" aria-label="Ampliar: Mantenimiento de aire acondicionado">
+          <picture><source type="image/avif" srcset="assets/img/gal-aire-480.avif 480w, assets/img/gal-aire-960.avif 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-aire-480.webp 480w, assets/img/gal-aire-960.webp 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-aire-960.webp" width="960" height="1280" alt="Mantenimiento de aire acondicionado" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Mantenimiento de aire acondicionado</span>
+        </button>
+      </li>
+      <li class="g-item g-tall" data-cat="mant">
+        <button class="g-btn" type="button" data-full="assets/img/gal-tuberias-960" data-w="960" data-h="1280" aria-label="Ampliar: Revisión de tuberías y filtro de piscina">
+          <picture><source type="image/avif" srcset="assets/img/gal-tuberias-480.avif 480w, assets/img/gal-tuberias-960.avif 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-tuberias-480.webp 480w, assets/img/gal-tuberias-960.webp 960w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-tuberias-960.webp" width="960" height="1280" alt="Revisión de tuberías y filtro de piscina" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Revisión de tuberías y filtro de piscina</span>
+        </button>
+      </li>
+      <li class="g-item g-wide" data-cat="sector">
+        <button class="g-btn" type="button" data-full="assets/img/gal-feria-1280" data-w="1280" data-h="960" aria-label="Ampliar: Entreinmuebles en una feria del sector">
+          <picture><source type="image/avif" srcset="assets/img/gal-feria-480.avif 480w, assets/img/gal-feria-960.avif 960w, assets/img/gal-feria-1280.avif 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><source type="image/webp" srcset="assets/img/gal-feria-480.webp 480w, assets/img/gal-feria-960.webp 960w, assets/img/gal-feria-1280.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px"><img src="assets/img/gal-feria-960.webp" width="1280" height="960" alt="Entreinmuebles en una feria del sector" loading="lazy" decoding="async"></picture>
+          <span class="g-cap">Entreinmuebles en una feria del sector</span>
+        </button>
+      </li>
+    </ul>
   </div>
 </section>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-stage" id="lbStage">
+    <img class="lb-img" id="lbImg" alt="">
+    <video class="lb-video" id="lbVideo" muted loop playsinline controls hidden></video>
+  </div>
+  <p class="lb-cap"><span id="lbCap"></span><span class="lb-count" id="lbCount"></span></p>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Cerrar">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Foto anterior">&#8249;</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Foto siguiente">&#8250;</button>
+</dialog>
 
 <!-- 06 · RESEÑAS -->
 <section class="reviews" id="resenas" data-floor="06" data-name="Reseñas">
@@ -473,7 +601,7 @@
       </ul>
     </div>
     <a class="contact-visual reveal" href="https://www.google.com/maps/dir/?api=1&amp;destination=8.9804%2C-79.5239" target="_blank" rel="noopener" aria-label="Abrir indicaciones en Google Maps">
-      <img src="assets/img/vista-ciudad.webp" srcset="assets/img/vista-ciudad-400.webp 400w, assets/img/vista-ciudad.webp 960w" sizes="(max-width: 860px) 92vw, 500px" width="960" height="1280" alt="Vista de Ciudad de Panamá desde un edificio" loading="lazy" decoding="async">
+      <picture><source type="image/avif" srcset="assets/img/vista-ciudad-400.avif 400w, assets/img/vista-ciudad-960.avif 960w" sizes="(max-width: 860px) 92vw, 500px"><source type="image/webp" srcset="assets/img/vista-ciudad-400.webp 400w, assets/img/vista-ciudad-960.webp 960w" sizes="(max-width: 860px) 92vw, 500px"><img src="assets/img/vista-ciudad-960.webp" width="960" height="1280" alt="Vista de Ciudad de Panamá desde un edificio" loading="lazy" decoding="async"></picture>
       <span class="cv-pin"><span></span>Abrir en Google Maps</span>
     </a>
   </div>
@@ -507,6 +635,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script defer src="main.js?v=20261023f"></script>
+<script defer src="main.js?v=20261129c"></script>
 </body>
 </html>
