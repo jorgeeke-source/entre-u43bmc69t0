@@ -95,6 +95,7 @@ if (mb_strlen($nombre) < 2) $errores[] = 'tu nombre';
 $esCorreo = (bool) filter_var($contactoPersona, FILTER_VALIDATE_EMAIL);
 $esTelefono = (bool) preg_match('/^[+()0-9\s.-]{7,20}$/', $contactoPersona);
 if (!$esCorreo && !$esTelefono) $errores[] = 'teléfono o correo';
+if (($_POST['privacidad'] ?? '') !== '1') $errores[] = 'aceptar la política de privacidad';
 if ($errores) {
     responder(false, 'Revisa estos campos: ' . implode(', ', $errores) . '.', 422, $esAjax);
 }
@@ -110,6 +111,7 @@ $cuerpo = implode("\n", [
     'Servicios de interés: ' . ($servicios ? implode(', ', $servicios) : 'No indicó'),
     'Nombre: ' . $nombre,
     'Teléfono o correo: ' . $contactoPersona,
+    'Aceptó la política de privacidad: sí',
     '',
     'Enviado: ' . date('Y-m-d H:i') . ' (hora del servidor)',
 ]);
