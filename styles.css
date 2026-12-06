@@ -722,3 +722,17 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
 .site-footer--legal { padding: 8px 0 28px; }
 .site-footer--legal .footer-base { margin-top: 0; }
 .footer-base a { font-size: inherit; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Mapa de contacto a pedido */
+.map-gate { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px 24px 84px; text-align: center;
+  background: linear-gradient(rgba(235, 231, 223, .82), rgba(235, 231, 223, .9)), url("assets/img/mapa-zonas-800.webp") center / cover; }
+.map-gate p { margin: 0; max-width: 30ch; font-size: 14px; line-height: 1.5; color: var(--slate); }
+.map-gate a { color: var(--orange-deep); font-weight: 600; }
+.ls-credit { white-space: nowrap; }
+
+/* Áreas táctiles en celular (mínimo 44 px) */
+@media (max-width: 860px) {
+  .site-footer nav a, .f-nap a, .footer-base a, .quote-alt, .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ba-tabs button { min-height: 44px; }
+  .f-nap { gap: 0; }
+}

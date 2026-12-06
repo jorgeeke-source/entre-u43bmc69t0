@@ -28,7 +28,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-1-480.avif 480w, assets/img/hero-1-750.avif 750w" imagesizes="(max-width: 860px) 100vw, 44vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261206">
+<link rel="stylesheet" href="styles.css?v=20261207">
 <script type="application/ld+json" id="ld-negocio">
 {
  "@context": "https://schema.org",
@@ -297,7 +297,7 @@
       <div class="hero-chip" data-depth="0.12">
         <span class="stars" aria-hidden="true">★★★★★</span>
         <span><strong>5.0</strong> en Google · 16 opiniones</span>
-        <small>Dato de Google Maps al 23-oct-2026</small>
+        <small>Dato de Google Maps al 29-nov-2026</small>
       </div>
     </div>
   </div>
@@ -771,7 +771,11 @@
       </div>
     </div>
     <div class="contact-map reveal">
-      <iframe src="https://maps.google.com/maps?q=8.980357,-79.5238724&amp;z=17&amp;hl=es&amp;output=embed" data-c-src="mapa" title="Mapa de Google: oficina de Entreinmuebles en Calle 50, Edificio Tower Financial Bank (TowerBank), Panamá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <template id="mapTpl"><iframe src="https://maps.google.com/maps?q=8.980357,-79.5238724&amp;z=17&amp;hl=es&amp;output=embed" data-c-src="mapa" title="Mapa de Google: oficina de Entreinmuebles en Calle 50, Edificio Tower Financial Bank (TowerBank), Panamá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
+      <div class="map-gate" id="mapGate">
+        <button class="btn btn-solid" type="button" id="mapLoad">Ver mapa</button>
+        <p>El mapa es de Google Maps. Al abrirlo, Google puede usar cookies. <a href="privacidad.html">Política de privacidad</a></p>
+      </div>
       <a class="cv-pin" href="https://maps.app.goo.gl/2wyKnpNKUMN2yxKEA" data-c-href="maps" target="_blank" rel="noopener noreferrer"><span></span>Abrir en Google Maps</a>
     </div>
   </div>
@@ -812,7 +816,7 @@
   <div class="wrap footer-base">
     <span>© 2026 Entreinmuebles · <a href="privacidad.html">Política de privacidad</a></span>
     <span>Fotografías: archivo de Entreinmuebles · Mapa de proyectos © colaboradores de OpenStreetMap</span>
-    <span>Diseño y desarrollo por Local Studio</span>
+    <span class="ls-credit">Desarrollado por Local Studio</span><!-- LOCAL-STUDIO-LINK-PENDIENTE -->
   </div>
 </footer>
 
@@ -820,6 +824,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script defer src="main.js?v=20261206"></script>
+<script defer src="main.js?v=20261207"></script>
 </body>
 </html>
