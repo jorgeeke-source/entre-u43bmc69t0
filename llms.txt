@@ -10,6 +10,7 @@ Entreinmuebles administra propiedades horizontales (PH) en Ciudad de Panamá y p
 - [Proyectos](https://entreinmuebles.com/#proyectos)
 - [Cotizar](https://entreinmuebles.com/#cotizar)
 - [Contacto](https://entreinmuebles.com/#contacto)
+- [Política de privacidad](https://entreinmuebles.com/privacidad.html)
 - [Ficha en Google Maps](https://maps.app.goo.gl/2wyKnpNKUMN2yxKEA)
 
 ## Contacto

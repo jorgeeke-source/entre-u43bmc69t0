@@ -139,6 +139,7 @@ def llms():
 - [Proyectos]({C['sitio']}#proyectos)
 - [Cotizar]({C['sitio']}#cotizar)
 - [Contacto]({C['sitio']}#contacto)
+- [Política de privacidad]({C['sitio']}privacidad.html)
 - [Ficha en Google Maps]({C['google_maps']['ficha']})
 
 ## Contacto

@@ -405,7 +405,7 @@
     function validar() {
       var bad = null;
       $$("[required]", form).forEach(function (f) {
-        var v = String(f.value).trim(), invalid = !v;
+        var v = String(f.value).trim(), invalid = f.type === "checkbox" ? !f.checked : !v;
         if (!invalid && f.id === "fContact") {
           invalid = !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^[+()0-9\s.-]{7,20}$/.test(v));
         }
