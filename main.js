@@ -521,4 +521,14 @@
     $$(".ph-card").forEach(function (c) { c.addEventListener("click", function () { select(c.getAttribute("data-id"), true); }); });
     select("quatrium");
   });
+
+  /* Mapa de Google de contacto: solo se carga cuando la persona lo pide */
+  safe(function () {
+    var btn = $("#mapLoad"), tpl = $("#mapTpl"), gate = $("#mapGate");
+    if (!btn || !tpl || !gate) return;
+    btn.addEventListener("click", function () {
+      gate.parentNode.insertBefore(tpl.content.cloneNode(true), gate);
+      gate.remove();
+    });
+  });
 })();
