@@ -532,14 +532,4 @@
     $("#lbFlyerClose").addEventListener("click", close);
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === $("#lbFlyerStage")) close(); });
   });
-
-  /* Mapa de Google de contacto: solo se carga cuando la persona lo pide */
-  safe(function () {
-    var btn = $("#mapLoad"), tpl = $("#mapTpl"), gate = $("#mapGate");
-    if (!btn || !tpl || !gate) return;
-    btn.addEventListener("click", function () {
-      gate.parentNode.insertBefore(tpl.content.cloneNode(true), gate);
-      gate.remove();
-    });
-  });
 })();
