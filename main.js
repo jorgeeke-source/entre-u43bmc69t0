@@ -19,11 +19,11 @@
         txt: "Complejo de 2 torres con dos áreas comunes, piscinas, jacuzzis, sauna, gimnasio y rooftop." },
       { id: "element", n: 5, name: "PH Element Tower", zone: "Av. Balboa · 112 apartamentos", lat: 8.9802, lng: -79.5284, img: "assets/img/ph-element.webp",
         txt: "Complejo residencial con piscina, terraza, sala de eventos, squash, sauna, jacuzzi y rooftop." },
-      // Sin descripción confirmada: solo nombre y zona (Versalles con foto)
-      { id: "aqualina", n: 6, name: "PH Aqualina", zone: "Punta Pacífica", lat: 8.97626, lng: -79.50869 },
-      { id: "yacht", n: 7, name: "PH Yacht Club", zone: "Av. Balboa, Bella Vista", lat: 8.9724, lng: -79.5285 },
-      { id: "marina", n: 8, name: "PH Marina Park", zone: "Av. Balboa, Bella Vista", lat: 8.9745, lng: -79.5262 },
-      { id: "coco", n: 9, name: "PH Coco Place", zone: "Coco del Mar", lat: 8.9959, lng: -79.4966 },
+      // Sin descripción confirmada: solo nombre y zona (con foto)
+      { id: "aqualina", n: 6, name: "PH Aqualina", zone: "Punta Pacífica", lat: 8.97626, lng: -79.50869, img: "assets/img/ph-aqualina.webp" },
+      { id: "yacht", n: 7, name: "PH Yacht Club", zone: "Av. Balboa, Bella Vista", lat: 8.9724, lng: -79.5285, img: "assets/img/ph-yacht.webp" },
+      { id: "marina", n: 8, name: "PH Marina Park", zone: "Av. Balboa, Bella Vista", lat: 8.9745, lng: -79.5262, img: "assets/img/ph-marina.webp" },
+      { id: "coco", n: 9, name: "PH Coco Place", zone: "Coco del Mar", lat: 8.9959, lng: -79.4966, img: "assets/img/ph-coco.webp" },
       { id: "versalle", n: 10, name: "PH Parque de Versalles", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206, img: "assets/img/ph-versalle.webp" }
     ],
     // Casos tomados del texto del informe de gestión operativa (enero 2026)
