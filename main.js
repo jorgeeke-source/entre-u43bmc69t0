@@ -9,15 +9,15 @@
 
   window.__BRAND__ = {
     phs: [
-      { id: "quatrium", n: 1, name: "PH Quatrium", zone: "Vía Porras, San Francisco · 203 unidades", lat: 8.9965, lng: -79.5062, img: "assets/img/ph-quatrium.webp",
+      { id: "quatrium", n: 1, name: "PH Quatrium", zone: "Vía Porras, San Francisco", lat: 8.9965, lng: -79.5062, img: "assets/img/ph-quatrium.webp",
         txt: "Edificio residencial con lobby y zona de coworking, gimnasio, cine, salón de juegos y terraza con piscina." },
       { id: "asia", n: 2, name: "PH Asia Costa del Mar", zone: "Costa del Este", lat: 9.0112, lng: -79.4672, img: "assets/img/ph-asia.webp",
         txt: "Edificio residencial con piscina, gimnasio, canchas deportivas, salón de eventos y seguridad 24/7." },
-      { id: "lumiere", n: 3, name: "PH Lumiere", zone: "Costa del Este · 144 apartamentos", lat: 9.0152, lng: -79.4608, img: "assets/img/ph-lumiere.webp",
+      { id: "lumiere", n: 3, name: "PH Lumiere", zone: "Costa del Este", lat: 9.0152, lng: -79.4608, img: "assets/img/ph-lumiere.webp",
         txt: "Complejo de 2 torres con piscinas, gimnasio, cancha de squash, parque infantil y salón de eventos." },
-      { id: "vivendi", n: 4, name: "PH Vivendi Green", zone: "Bella Vista · 240 unidades", lat: 9.0242, lng: -79.5248, img: "assets/img/ph-vivendi.webp",
+      { id: "vivendi", n: 4, name: "PH Vivendi Green", zone: "Bella Vista", lat: 9.0242, lng: -79.5248, img: "assets/img/ph-vivendi.webp",
         txt: "Complejo de 2 torres con dos áreas comunes, piscinas, jacuzzis, sauna, gimnasio y rooftop." },
-      { id: "element", n: 5, name: "PH Element Tower", zone: "Av. Balboa · 112 apartamentos", lat: 8.9802, lng: -79.5284, img: "assets/img/ph-element.webp",
+      { id: "element", n: 5, name: "PH Element Tower", zone: "Av. Balboa", lat: 8.9802, lng: -79.5284, img: "assets/img/ph-element.webp",
         txt: "Complejo residencial con piscina, terraza, sala de eventos, squash, sauna, jacuzzi y rooftop." },
       // Sin descripción confirmada: solo nombre y zona (con foto)
       { id: "aqualina", n: 6, name: "PH Aqualina", zone: "Punta Pacífica", lat: 8.97626, lng: -79.50869, img: "assets/img/ph-aqualina.webp" },
