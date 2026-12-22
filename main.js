@@ -532,4 +532,18 @@
     $("#lbFlyerClose").addEventListener("click", close);
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === $("#lbFlyerStage")) close(); });
   });
+
+  /* Mapa de contacto: al tocarlo, elegir Google Maps o Waze */
+  safe(function () {
+    var box = $("#mapChoose"), hit = $("#mapHit"), pin = $("#mapPin"), cancel = $("#mapChooseX");
+    if (!box || !hit) return;
+    var origen = null;
+    function abrir(e) { origen = e.currentTarget; box.hidden = false; hit.setAttribute("aria-expanded", "true"); box.querySelector("a").focus(); }
+    function cerrar() { box.hidden = true; hit.setAttribute("aria-expanded", "false"); if (origen) origen.focus(); }
+    hit.addEventListener("click", abrir);
+    if (pin) pin.addEventListener("click", abrir);
+    if (cancel) cancel.addEventListener("click", cerrar);
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
+    $$("#mapChoose a").forEach(function (a) { a.addEventListener("click", function () { box.hidden = true; }); });
+  });
 })();
