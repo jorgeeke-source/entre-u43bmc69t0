@@ -2,7 +2,8 @@
 /**
  * Cotizador de Entreinmuebles: recibe el formulario y lo envía por correo.
  *
- * - Destino: el correo de datos/contacto.json (o el de config.php si existe).
+ * - Destinos: cotizador_destinos de datos/contacto.json (o 'destino' de config.php,
+ *   que puede ser un correo o una lista de correos).
  * - Envío: función mail() de PHP del hosting (Hostinger compartido la soporta).
  * - Antispam: campo trampa, tiempo mínimo de llenado y límite de envíos por IP.
  * - Configuración opcional: copiar config.example.php como config.php.
@@ -11,7 +12,7 @@
 declare(strict_types=1);
 
 const OPCIONES_UNIDADES = ['Hasta 50', '51 a 100', '101 a 200', 'Más de 200'];
-const OPCIONES_ZONA = ['Costa del Este', 'San Francisco / Vía Porras', 'Av. Balboa', 'Edison Park', 'Chanis', 'Otra zona'];
+const OPCIONES_ZONA = ['Costa del Este', 'San Francisco (Vía Porras y Coco del Mar)', 'Avenida Balboa', 'Bella Vista', 'Parque Lefevre', 'Otra zona'];
 const SERVICIOS = [
     'adm' => 'Administrativo',
     'ope' => 'Operativo',
@@ -48,12 +49,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 // Configuración
 $contacto = json_decode((string) @file_get_contents(__DIR__ . '/datos/contacto.json'), true) ?: [];
 $config = is_file(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
-$destino = $config['destino'] ?? ($contacto['correo'] ?? '');
+$destinos = array_values(array_filter(
+    (array) ($config['destino'] ?? ($contacto['cotizador_destinos'] ?? ($contacto['correo'] ?? []))),
+    fn($c) => is_string($c) && filter_var($c, FILTER_VALIDATE_EMAIL)
+));
 $dominio = preg_replace('/^www\./', '', $_SERVER['SERVER_NAME'] ?? 'entreinmuebles.com');
 $remitente = $config['remitente'] ?? ('no-responder@' . $dominio);
 $limitePorHora = (int) ($config['limite_por_hora'] ?? 5);
 
-if (!filter_var($destino, FILTER_VALIDATE_EMAIL)) {
+if (!$destinos) {
     responder(false, 'El formulario no está configurado.', 500, $esAjax);
 }
 
@@ -126,7 +130,7 @@ if ($esCorreo) {
 }
 
 $enviado = mail(
-    $destino,
+    implode(', ', $destinos),
     '=?UTF-8?B?' . base64_encode($asunto) . '?=',
     $cuerpo,
     implode("\r\n", $cabeceras),

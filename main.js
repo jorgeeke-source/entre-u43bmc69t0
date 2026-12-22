@@ -15,17 +15,16 @@
         txt: "Edificio residencial con piscina, gimnasio, canchas deportivas, salón de eventos y seguridad 24/7." },
       { id: "lumiere", n: 3, name: "PH Lumiere", zone: "Costa del Este · 144 apartamentos", lat: 9.0152, lng: -79.4608, img: "assets/img/ph-lumiere.webp",
         txt: "Complejo de 2 torres con piscinas, gimnasio, cancha de squash, parque infantil y salón de eventos." },
-      { id: "vivendi", n: 4, name: "PH Vivendi Green", zone: "Edison Park · 240 unidades", lat: 9.0242, lng: -79.5248, img: "assets/img/ph-vivendi.webp",
+      { id: "vivendi", n: 4, name: "PH Vivendi Green", zone: "Bella Vista · 240 unidades", lat: 9.0242, lng: -79.5248, img: "assets/img/ph-vivendi.webp",
         txt: "Complejo de 2 torres con dos áreas comunes, piscinas, jacuzzis, sauna, gimnasio y rooftop." },
       { id: "element", n: 5, name: "PH Element Tower", zone: "Av. Balboa · 112 apartamentos", lat: 8.9802, lng: -79.5284, img: "assets/img/ph-element.webp",
         txt: "Complejo residencial con piscina, terraza, sala de eventos, squash, sauna, jacuzzi y rooftop." },
-      { id: "creta", n: 6, name: "PH Creta", zone: "Chanis", lat: 9.0236, lng: -79.4762, img: "assets/img/ph-creta.webp",
-        txt: "Edificio residencial con piscina, área de barbacoa y seguridad 24 horas; dos apartamentos por piso." },
-      // Sin foto ni descripción en el material del cliente: solo nombre y zona
+      // Sin descripción confirmada: solo nombre y zona (Aqualina y Versalles con foto)
+      { id: "aqualina", n: 6, name: "PH Aqualina", zone: "Punta Pacífica", lat: 8.97626, lng: -79.50869, img: "assets/img/ph-aqualina.webp" },
       { id: "yacht", n: 7, name: "PH Yacht Club", zone: "Av. Balboa, Bella Vista", lat: 8.9724, lng: -79.5285 },
       { id: "marina", n: 8, name: "PH Marina Park", zone: "Av. Balboa, Bella Vista", lat: 8.9745, lng: -79.5262 },
       { id: "coco", n: 9, name: "PH Coco Place", zone: "Coco del Mar", lat: 8.9959, lng: -79.4966 },
-      { id: "versalle", n: 10, name: "PH Parque de Versalles", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206 }
+      { id: "versalle", n: 10, name: "PH Parque de Versalles", zone: "Versalles, Juan Díaz", lat: 9.0395, lng: -79.4206, img: "assets/img/ph-versalle.webp" }
     ],
     // Casos tomados del texto del informe de gestión operativa (enero 2026)
     cases: [
@@ -70,7 +69,7 @@
     window.addEventListener("scroll", function () { header.classList.toggle("is-scrolled", window.scrollY > 10); }, { passive: true });
   });
 
-  /* Hero: secuencia de 3 fotos en fundido (no corre con movimiento reducido) */
+  /* Hero: secuencia de fotos en fundido (no corre con movimiento reducido) */
   safe(function () {
     var film = $("#heroFilm");
     if (!film) return;
@@ -81,7 +80,7 @@
     var idx = 0, timer = null, loaded = false, visible = true;
     var STEP = 7000;
 
-    // Las fotos 2 y 3 se cargan después de la página, para no retrasar la primera
+    // Las fotos 2 en adelante se cargan después de la página, para no retrasar la primera
     function loadRest() {
       if (loaded) return;
       loaded = true;
@@ -341,10 +340,9 @@
     });
   });
 
-  /* Cotizador: envío al correo (enviar.php) y alternativa por WhatsApp */
+  /* Cotizador: abre WhatsApp con el resumen y envía una copia por correo (enviar.php) */
   safe(function () {
     var form = $("#qform"), list = $("#summaryList"), status = $("#formStatus");
-    var waBtn = $("#qWa"), submitBtn = $("button[type='submit']", form);
     var t = $("#fT");
     if (t) t.value = String(Date.now());
 
@@ -384,8 +382,11 @@
       if (d.contacto) l.push("Contacto: " + d.contacto);
       return "https://wa.me/" + form.getAttribute("data-wa") + "?text=" + encodeURIComponent(l.join("\n"));
     }
-    function abrirWhatsApp() { window.open(mensajeWhatsApp(), "_blank", "noopener"); }
-    if (waBtn) waBtn.addEventListener("click", abrirWhatsApp);
+    function abrirWhatsApp() {
+      var url = mensajeWhatsApp(), w = window.open(url, "_blank", "noopener");
+      // Si el navegador bloquea la pestaña nueva, abre WhatsApp en la misma
+      if (!w) location.href = url;
+    }
 
     function mostrar(tipo, texto, conWhatsApp) {
       status.hidden = false;
@@ -424,27 +425,19 @@
         bad.focus();
         return;
       }
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando…";
-      fetch(form.getAttribute("action"), {
-        method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
-      }).then(function (r) {
-        return r.json().catch(function () { return { ok: false }; }).then(function (j) { j.status = r.status; return j; });
-      }).then(function (j) {
-        if (j.ok) {
-          mostrar("ok", "Gracias, te responderemos pronto.", false);
-          form.reset();
-          renderSummary();
-          if (t) t.value = String(Date.now());
-        } else {
-          mostrar("error", (j.mensaje || "No pudimos enviar tu solicitud.") + " Puedes enviarla por WhatsApp:", true);
-        }
-      }).catch(function () {
-        mostrar("error", "No pudimos enviar tu solicitud. Puedes enviarla por WhatsApp:", true);
-      }).then(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar solicitud";
-      });
+      var cuerpo = new FormData(form);
+      // WhatsApp se abre dentro del mismo clic, sin esperar al correo, para que el navegador no lo bloquee
+      abrirWhatsApp();
+      // Copia por correo en segundo plano: keepalive la completa aunque se cambie de pestaña
+      try {
+        fetch(form.getAttribute("action"), {
+          method: "POST", body: cuerpo, headers: { Accept: "application/json" }, keepalive: true
+        }).catch(function () {});
+      } catch (err) {}
+      mostrar("ok", "Listo. Se abrió WhatsApp con tu solicitud: solo falta tocar Enviar en el chat.", false);
+      form.reset();
+      renderSummary();
+      if (t) t.value = String(Date.now());
     });
     $$("[required]", form).forEach(function (f) {
       f.addEventListener("input", function () { f.classList.remove("is-invalid"); f.removeAttribute("aria-invalid"); });
@@ -520,6 +513,24 @@
     }
     $$(".ph-card").forEach(function (c) { c.addEventListener("click", function () { select(c.getAttribute("data-id"), true); }); });
     select("quatrium");
+  });
+
+  /* Afiche de Trivali ampliado */
+  safe(function () {
+    var btn = $("#flyerOpen"), dlg = $("#lbFlyer"), last = null;
+    if (!btn || !dlg) return;
+    function done() { document.documentElement.style.overflow = ""; document.documentElement.classList.remove("lb-open"); if (last) last.focus(); }
+    btn.addEventListener("click", function () {
+      last = document.activeElement;
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      document.documentElement.style.overflow = "hidden";
+      document.documentElement.classList.add("lb-open");
+      $("#lbFlyerClose").focus();
+    });
+    function close() { if (typeof dlg.close === "function" && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); done(); } }
+    dlg.addEventListener("close", done);
+    $("#lbFlyerClose").addEventListener("click", close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === $("#lbFlyerStage")) close(); });
   });
 
   /* Mapa de Google de contacto: solo se carga cuando la persona lo pide */

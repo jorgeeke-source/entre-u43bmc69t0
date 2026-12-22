@@ -11,8 +11,9 @@
   },
   "telefono_oficina": { "texto": "+507 393-0771", "tel": "+5073930771" },
   "whatsapp_principal": { "texto": "+507 6429-9011", "numero": "50764299011" },
-  "whatsapp_secundario": { "texto": "+507 6215-4389", "numero": "50762154389" },
+  "whatsapp_secundario": { "texto": "+507 6620-8317", "numero": "50766208317" },
   "correo": "info@entreinmuebles.com",
+  "cotizador_destinos": ["info@entreinmuebles.com", "gerencia@entreinmuebles.com"],
   "google_maps": {
     "ficha": "https://maps.app.goo.gl/2wyKnpNKUMN2yxKEA",
     "lat": 8.980357,
@@ -26,6 +27,7 @@
     "_origen": "Enlaces del pie de página de la web anterior entreinmuebles.com"
   },
   "area_servicio": "Ciudad de Panamá",
+  "zonas": ["Costa del Este", "San Francisco (Vía Porras y Coco del Mar)", "Avenida Balboa", "Bella Vista", "Parque Lefevre"],
   "servicios": [
     "Administración de propiedad horizontal (PH)",
     "Gestión administrativa",
