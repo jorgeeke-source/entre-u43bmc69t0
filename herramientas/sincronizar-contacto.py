@@ -137,7 +137,7 @@ def llms():
 - [Sitio web]({C['sitio']})
 - [Servicios]({C['sitio']}#servicios)
 - [Proyectos]({C['sitio']}#proyectos)
-- [Cotizar]({C['sitio']}#cotizar)
+- [Cotizar por WhatsApp]({C['sitio']}#cotizar)
 - [Contacto]({C['sitio']}#contacto)
 - [Política de privacidad]({C['sitio']}privacidad.html)
 - [Ficha en Google Maps]({C['google_maps']['ficha']})
@@ -146,6 +146,7 @@ def llms():
 - Dirección: {C['direccion']['texto']}
 - Teléfono de oficina: {C['telefono_oficina']['texto']}
 - WhatsApp: {C['whatsapp_principal']['texto']}
+- WhatsApp (otra línea): {C['whatsapp_secundario']['texto']}
 - Correo: {C['correo']}
 - Google Maps: {C['google_maps']['ficha']}
 - Sitio web: {C['sitio']}
@@ -154,7 +155,7 @@ def llms():
 {servicios}
 
 ## Área de servicio
-- {C['area_servicio']}
+- {C['area_servicio']}: {', '.join(C.get('zonas', []))}
 
 ## Redes
 - Facebook: {C['redes']['facebook']}

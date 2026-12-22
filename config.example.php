@@ -7,8 +7,9 @@
  * Sin config.php el cotizador funciona con los valores por defecto.
  */
 return [
-    // Correo que recibe las solicitudes. Por defecto: el de datos/contacto.json.
-    'destino' => 'info@entreinmuebles.com',
+    // Correos que reciben la copia de cada solicitud (uno o varios).
+    // Por defecto: cotizador_destinos de datos/contacto.json.
+    'destino' => ['info@entreinmuebles.com', 'gerencia@entreinmuebles.com'],
 
     // Remitente del aviso. Debe ser un correo del mismo dominio del sitio
     // (por ejemplo, creado en hPanel > Correos) para que no caiga en spam.

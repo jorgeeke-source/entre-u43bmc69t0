@@ -158,7 +158,7 @@ p { margin: 0 0 1em; }
 .hero-visual { position: relative; justify-self: end; width: min(100%, 520px); }
 .hero-frame { position: relative; }
 .hero-film {
-  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  position: relative; aspect-ratio: 4 / 3.6; overflow: hidden;
   border-radius: var(--radius-lg);
   clip-path: polygon(0 6%, 50% 0, 100% 6%, 100% 100%, 0 100%);
   background: var(--slate);
@@ -168,9 +168,12 @@ p { margin: 0 0 1em; }
 .hero-slide.is-on { opacity: 1; }
 .hero-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); will-change: transform; }
 .hero-slide.is-on .hero-img { animation: kenburns 9s ease-out forwards; }
-.hero-slide:nth-child(1) .hero-img { transform-origin: 50% 25%; }
+.hero-slide:nth-child(1) .hero-img { transform-origin: 50% 30%; }
+.hero-img { object-position: 50% 35%; }
 .hero-slide:nth-child(2) .hero-img { transform-origin: 30% 60%; }
-.hero-slide:nth-child(3) .hero-img { transform-origin: 70% 40%; }
+.hero-slide:nth-child(3) .hero-img { transform-origin: 50% 30%; }
+.hero-slide:nth-child(4) .hero-img { transform-origin: 55% 40%; }
+.hero-slide:nth-child(5) .hero-img { transform-origin: 45% 30%; }
 @keyframes kenburns {
   from { transform: scale(1.04); }
   to   { transform: scale(1.15); }
@@ -203,7 +206,7 @@ p { margin: 0 0 1em; }
 .slab.s3 { animation-delay: -4.6s; }
 @keyframes float { 50% { transform: translateY(-6px); } }
 .hero-chip {
-  position: absolute; right: -18px; top: 12%;
+  position: absolute; right: -18px; top: -72px;
   display: grid; gap: 2px; padding: 14px 18px; border-radius: 14px;
   background: rgba(245, 243, 239, .96); color: var(--ink); box-shadow: var(--shadow); font-size: 14px;
 }
@@ -294,6 +297,19 @@ section { position: relative; }
 .trivali-copy > p { color: var(--slate); max-width: 58ch; }
 .trivali-quote { margin: 26px 0 30px; padding: 18px 22px; border-left: 4px solid var(--orange); background: var(--white); border-radius: var(--radius); font-size: 17px; font-weight: 550; line-height: 1.5; }
 .trivali-quote cite { display: block; margin-top: 8px; font-size: 13.5px; font-style: normal; color: var(--steel); font-weight: 600; }
+.trivali-feats { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+.trivali-feats li { padding-left: 16px; border-left: 3px solid var(--orange); }
+.trivali-feats strong { display: block; font-size: 16.5px; line-height: 1.3; }
+.trivali-feats span { display: block; margin-top: 3px; font-size: 15px; color: var(--slate); }
+.trivali-platforms { margin: 22px 0 0; font-weight: 600; color: var(--ink); }
+.trivali-flyer { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.flyer-btn { position: relative; display: block; width: 100%; max-width: 520px; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: #111827; cursor: zoom-in; box-shadow: var(--shadow); }
+.flyer-btn img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease); }
+.flyer-btn:hover img, .flyer-btn:focus-visible img { transform: scale(1.02); }
+.flyer-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.flyer-zoom { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); color: #12171D; }
+.flyer-zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.trivali-flyer figcaption { font-size: 13.5px; color: var(--steel); }
 .trivali-card { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: #182536; color: var(--paper); box-shadow: var(--shadow); display: grid; gap: 22px; }
 .trivali-card img { width: 120px; height: 120px; border-radius: 18px; }
 .trivali-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -637,7 +653,8 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
   .hero-visual { justify-self: stretch; width: 100%; max-width: 520px; margin: 8px auto 0; }
   .hero-film { aspect-ratio: 4 / 3.6; }
   .hero-slabs { left: auto; right: -20px; bottom: -36px; width: 96px; }
-  .hero-chip { right: 10px; top: auto; bottom: 18px; }
+  .hero-chip { right: 10px; top: auto; bottom: -58px; }
+  .hero-visual { margin-bottom: 58px; }
   .hero-caption { display: none; }
   .hero-progress { right: auto; width: 38%; bottom: 22px; }
   .trust-inner { grid-template-columns: 1fr; }
@@ -750,6 +767,7 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
   .f-nap a { column-gap: .3em; }
 }
 @media (max-width: 560px) {
+  .trivali-feats { grid-template-columns: 1fr; gap: 14px; }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }
   .f-seals { padding-bottom: 36px; margin-bottom: 40px; }
   .footer-base { flex-direction: column; align-items: flex-start; gap: 14px; }
