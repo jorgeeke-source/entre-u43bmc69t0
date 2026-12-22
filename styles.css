@@ -762,7 +762,6 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--oran
 /* Áreas táctiles en celular (mínimo 44 px) */
 @media (max-width: 860px) {
   .f-links a, .f-nap a, .footer-base a, .quote-alt, .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
-  .footer-base .f-credits a { display: inline; min-height: 0; }
   .ba-tabs button { min-height: 44px; }
   .f-nap { gap: 0; }
   .f-nap a { column-gap: .3em; }
